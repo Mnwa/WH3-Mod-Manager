@@ -9,7 +9,11 @@ New-Item -ItemType Directory -Path $package,$assets -Force | Out-Null
 Copy-Item target/x86_64-pc-windows-msvc/release/wh3-mod-manager.exe "$package/"
 # Steam Workshop features run in a worker that loads steam_api64.dll from the
 # executable's folder; ship the redistributable that steamworks-sys linked against.
-$steamApi = Get-ChildItem 'target/x86_64-pc-windows-msvc/release/build/steamworks-sys-*/out/steam_api64.dll' |
+# Cargo's build-dir layout moved build-script output from `build/<pkg>-<hash>/out` to
+# `build/<pkg>/<hash>/out`; accept both so the script works with any stable toolchain.
+$buildDir = 'target/x86_64-pc-windows-msvc/release/build'
+$steamApi = Get-ChildItem "$buildDir/steamworks-sys-*/out/steam_api64.dll",
+        "$buildDir/steamworks-sys/*/out/steam_api64.dll" -ErrorAction SilentlyContinue |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $steamApi) { throw 'steam_api64.dll was not produced by the build.' }
 Copy-Item $steamApi.FullName "$package/"
