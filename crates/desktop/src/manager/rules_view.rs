@@ -83,7 +83,7 @@ impl Manager {
                             "Earlier mods win conflicts. The rule is applied now and before every launch.",
                             "Мод выше в порядке побеждает в конфликтах. Правило применяется сразу и перед каждым запуском.",
                         )))
-                        .child(Select::new(&state).placeholder(l.text("Choose a pack", "Выберите pack")).search_placeholder(l.text("Search…", "Поиск…"))),
+                        .child(Select::new(&state).placeholder(l.text("Choose a pack", "Выберите pack")).search_placeholder(l.text("Search…", "Поиск…")).highlight_matches(true)),
                 )
                 .footer(
                     div()

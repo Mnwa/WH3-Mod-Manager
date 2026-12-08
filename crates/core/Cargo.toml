@@ -19,7 +19,7 @@ regex = "1"
 # Picks the initial UI language from the OS; GPUI already depends on it.
 sys-locale = "0.3"
 # Follows Workshop downloads and new saves.
-notify = "8"
+notify = "9"
 # Pure-Rust decoders for compressed PFH5 entries: Zstandard (also used for the embedded DB
 # schema), LZ4 frames and CA's legacy LZMA1 layout.
 mzstd = { version = "0.2.5", default-features = false, features = ["std", "decompression"] }

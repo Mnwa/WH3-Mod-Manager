@@ -5,6 +5,7 @@ use gpui_kit::{
     component::{
         Disableable, Sizable,
         button::Button,
+        live_region::LiveRegion,
         scroll::{Scrollbar, ScrollbarMode},
     },
     prelude::*,
@@ -169,12 +170,12 @@ impl Manager {
                     self.marked.len()
                 )))
             })
+            // Saves, errors and job results land here; screen readers announce each change.
             .child(
-                div()
+                LiveRegion::new("status-message", self.status.text(l).to_owned())
                     .flex_1()
                     .min_w_0()
-                    .truncate()
-                    .child(self.status.text(l).to_owned()),
+                    .truncate(),
             )
             .when(self.dirty, |bar| {
                 bar.child(

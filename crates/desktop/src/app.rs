@@ -32,7 +32,8 @@ pub fn run() {
                 }),
                 ..Default::default()
             };
-            if let Err(error) = cx.open_window(options, |window, cx| {
+            // Opening is asynchronous; dropping the task would cancel the window.
+            let opening = cx.open_window(options, move |window, cx| {
                 let manager = cx.new(|cx| Manager::new(demo, window, cx));
                 let weak = manager.downgrade();
                 window.on_window_should_close(cx, move |window, cx| {
@@ -40,10 +41,14 @@ pub fn run() {
                         .unwrap_or(true)
                 });
                 cx.new(|cx| Root::new(manager, window, cx))
-            }) {
-                eprintln!("Could not open the window: {error}");
-                cx.quit();
-            }
-            cx.activate(true);
+            });
+            cx.spawn(async move |cx| match opening.await {
+                Ok(_) => cx.update(|cx| cx.activate(true)),
+                Err(error) => {
+                    eprintln!("Could not open the window: {error}");
+                    cx.update(|cx| cx.quit());
+                }
+            })
+            .detach();
         });
 }

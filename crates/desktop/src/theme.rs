@@ -86,6 +86,10 @@ pub fn install(cx: &mut App) {
     colors.accent = Some("#2a3444".into());
     colors.list_active = Some("#2a3444".into());
     colors.list_active_border = Some("#d4a64a".into());
+    // Destructive menu items use the kit's danger color; keep it equal to `danger()`.
+    colors.danger = Some("#e5534b".into());
+    // Search matches in pickers use the brass accent instead of the kit's blue.
+    colors.list_highlight_foreground = Some("#d4a64a".into());
     theme.dark_theme = std::rc::Rc::new(dark);
     Theme::change(ThemeMode::Dark, None, cx);
     Theme::update(cx, |theme| {

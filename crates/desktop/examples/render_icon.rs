@@ -11,7 +11,8 @@ const SIZES: [u32; 7] = [16, 24, 32, 48, 64, 128, 256];
 fn main() {
     let assets = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
     let svg = std::fs::read(assets.join("logo.svg")).expect("read logo.svg");
-    let tree = usvg::Tree::from_data(&svg, &usvg::Options::default()).expect("parse logo.svg");
+    let tree = usvg::Tree::from_data(&svg, &usvg::Options::default(), &usvg::Resolvers::default())
+        .expect("parse logo.svg");
     let images: Vec<Vec<u8>> = SIZES
         .iter()
         .map(|&size| {

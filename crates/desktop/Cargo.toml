@@ -10,7 +10,9 @@ publish = false
 [dependencies]
 wh3-core = { path = "../core", features = ["steam"] }
 # GPUI Fast backend: retained scroll layers and faster layout; imports stay `gpui_kit::*`.
-gpui-kit = { version = "0.9", features = ["gpui-fast"] }
+# Defaults are off because they include the upstream `gpui-pre` backend, which would be
+# compiled alongside GPUI Fast; the rest of the default set is listed explicitly.
+gpui-kit = { version = "0.13", default-features = false, features = ["gpui-fast", "component", "assets", "x11"] }
 # Global allocator for the GUI binary; the core library stays allocator-agnostic.
 mimalloc3 = "0.1"
 serde_json.workspace = true
@@ -20,9 +22,9 @@ futures-channel = "0.3"
 
 [dev-dependencies]
 futures-executor = "0.3"
-gpui-kit = { version = "0.9", features = ["gpui-fast", "test-support"] }
+gpui-kit = { version = "0.13", default-features = false, features = ["gpui-fast", "component", "assets", "x11", "test-support"] }
 # Renders assets/logo.svg into assets/app.ico (examples/render_icon.rs).
-resvg = { version = "0.50", default-features = false }
+resvg = { version = "0.51", default-features = false }
 
 [build-dependencies]
 # Already in the graph through GPUI's Windows manifest; compiles the icon and version info.

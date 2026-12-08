@@ -45,6 +45,7 @@ pub(super) fn data_menu(
     let remove = |label: String, packs: Arc<Vec<PathBuf>>| {
         let manager = manager.clone();
         PopupMenuItem::new(label)
+            .danger()
             .disabled(packs.is_empty())
             .on_click(move |_, window, cx| {
                 let packs = packs.to_vec();

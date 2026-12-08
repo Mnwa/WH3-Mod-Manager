@@ -231,6 +231,7 @@ impl Manager {
                         )
                         .item(
                             PopupMenuItem::new(l.text("Unsubscribe…", "Отписаться…"))
+                                .danger()
                                 .disabled(!s.steam)
                                 .on_click(move |_, window, cx| {
                                     let title = title.clone();
