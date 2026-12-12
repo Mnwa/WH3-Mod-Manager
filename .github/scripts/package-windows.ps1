@@ -6,7 +6,25 @@ $assets = 'dist/assets'
 # A fresh output directory prevents stale files from entering a rerun's release.
 if (Test-Path 'dist') { Remove-Item 'dist' -Recurse -Force }
 New-Item -ItemType Directory -Path $package,$assets -Force | Out-Null
-Copy-Item target/x86_64-pc-windows-msvc/release/wh3-mod-manager.exe "$package/"
+$exe = 'target/x86_64-pc-windows-msvc/release/wh3-mod-manager.exe'
+# Windows resolves every import before `main`; 0.3.6 shipped without its Common Controls
+# v6 manifest and never started. The Steam worker answers an empty request with an error
+# and exits with 0 without Steam or a window, so it proves that the executable loads.
+$start = [Diagnostics.ProcessStartInfo]::new((Resolve-Path $exe).Path, '--steam-worker')
+$start.UseShellExecute = $false
+$start.RedirectStandardInput = $true
+$start.RedirectStandardOutput = $true
+$process = [Diagnostics.Process]::Start($start)
+$process.StandardInput.Close()
+# A loader error may wait behind a system dialog instead of exiting.
+if (-not $process.WaitForExit(60000)) {
+    $process.Kill()
+    throw 'The executable did not start: no answer within 60 seconds.'
+}
+if ($process.ExitCode -ne 0) {
+    throw ('The executable did not start: exit code 0x{0:X8}.' -f $process.ExitCode)
+}
+Copy-Item $exe "$package/"
 # Steam Workshop features run in a worker that loads steam_api64.dll from the
 # executable's folder; ship the redistributable that steamworks-sys linked against.
 # Cargo's build-dir layout moved build-script output from `build/<pkg>-<hash>/out` to

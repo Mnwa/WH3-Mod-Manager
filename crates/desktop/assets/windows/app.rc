@@ -6,6 +6,11 @@
 // GPUI loads icon resource 1 for the window, taskbar and Alt+Tab.
 1 ICON "app.ico"
 
+// Application manifest (type 24, RT_MANIFEST). GPUI imports TaskDialogIndirect, which
+// only Common Controls v6 exports: without the manifest Windows refuses to start the
+// executable. gpui-kit leaves embedding it to the application.
+1 24 "app.manifest"
+
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, 0
 PRODUCTVERSION VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, 0
